@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+env/
+.venv/
+*.pyc
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+*.sqlite3
+
+# ML Models (large files)
+ml_training/saved_models/*.pth
+ml_training/saved_models/*.bin
+ml_training/data/*.json
+
+# Static generated files
+backend/static/models/*.gltf
+backend/static/models/*.glb
+
+# Logs
+*.log
+logs/
+debug-*.log
+
+# OS
+desktop.ini

@@ -1,0 +1,2085 @@
+[
+  {
+    "tokens": [
+      "I",
+      "want",
+      "a",
+      "2BHK",
+      "flat",
+      "1100",
+      "sq",
+      "ft",
+      "south",
+      "facing"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "B-DIRECTION",
+      "O"
+    ],
+    "text": "I want a 2BHK flat 1100 sq ft south facing"
+  },
+  {
+    "tokens": [
+      "I",
+      "want",
+      "a",
+      "3",
+      "BHK",
+      "flat",
+      "1500",
+      "sq",
+      "ft",
+      "east",
+      "facing"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "B-DIRECTION",
+      "O"
+    ],
+    "text": "I want a 3 BHK flat 1500 sq ft east facing"
+  },
+  {
+    "tokens": [
+      "Design",
+      "a",
+      "Vastu-compliant",
+      "1",
+      "BHK",
+      "home",
+      "with",
+      "kitchen",
+      "in",
+      "southeast"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O"
+    ],
+    "text": "Design a Vastu-compliant 1 BHK home with kitchen in southeast"
+  },
+  {
+    "tokens": [
+      "2",
+      "BHK",
+      "chahiye,",
+      "pooja",
+      "room",
+      "ke",
+      "saath,",
+      "south-facing",
+      "facing,",
+      "600",
+      "sqft"
+    ],
+    "labels": [
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "2 BHK chahiye, pooja room ke saath, south-facing facing, 600 sqft"
+  },
+  {
+    "tokens": [
+      "Design",
+      "a",
+      "1BHK",
+      "apartment",
+      "under",
+      "1800",
+      "square",
+      "feet"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-AREA_VALUE",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "Design a 1BHK apartment under 1800 square feet"
+  },
+  {
+    "tokens": [
+      "I",
+      "need",
+      "a",
+      "3BHK",
+      "house",
+      "with",
+      "3",
+      "bathrooms"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "I need a 3BHK house with 3 bathrooms"
+  },
+  {
+    "tokens": [
+      "Something",
+      "around",
+      "800",
+      "square",
+      "feet,",
+      "1BHK",
+      "is",
+      "fine,",
+      "I",
+      "prefer",
+      "west",
+      "facing"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "B-AREA_VALUE",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-DIRECTION",
+      "O"
+    ],
+    "text": "Something around 800 square feet, 1BHK is fine, I prefer west facing"
+  },
+  {
+    "tokens": [
+      "3BHK",
+      "with",
+      "servant",
+      "quarters,",
+      "1",
+      "attached",
+      "bathrooms,",
+      "south",
+      "facing"
+    ],
+    "labels": [
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-DIRECTION",
+      "O"
+    ],
+    "text": "3BHK with servant quarters, 1 attached bathrooms, south facing"
+  },
+  {
+    "tokens": [
+      "Build",
+      "me",
+      "a",
+      "3BHK",
+      "bungalow",
+      "villa",
+      "style",
+      "1100",
+      "sqft"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "B-STYLE",
+      "O",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "Build me a 3BHK bungalow villa style 1100 sqft"
+  },
+  {
+    "tokens": [
+      "I",
+      "want",
+      "2",
+      "bedrooms,",
+      "3",
+      "washrooms,",
+      "a",
+      "pooja",
+      "room",
+      "and",
+      "balcony"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "I want 2 bedrooms, 3 washrooms, a pooja room and balcony"
+  },
+  {
+    "tokens": [
+      "2BHK",
+      "flat",
+      "with",
+      "pooja",
+      "room",
+      "near",
+      "entrance,",
+      "north",
+      "facing,",
+      "2000",
+      "sqft"
+    ],
+    "labels": [
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "B-DIRECTION",
+      "O",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "2BHK flat with pooja room near entrance, north facing, 2000 sqft"
+  },
+  {
+    "tokens": [
+      "2",
+      "bedroom",
+      "house",
+      "with",
+      "1",
+      "bathrooms",
+      "and",
+      "closed",
+      "kitchen"
+    ],
+    "labels": [
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "2 bedroom house with 1 bathrooms and closed kitchen"
+  },
+  {
+    "tokens": [
+      "Design",
+      "a",
+      "Vastu-compliant",
+      "3BHK",
+      "home",
+      "with",
+      "kitchen",
+      "in",
+      "southeast"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O"
+    ],
+    "text": "Design a Vastu-compliant 3BHK home with kitchen in southeast"
+  },
+  {
+    "tokens": [
+      "2",
+      "bedroom",
+      "house",
+      "with",
+      "3",
+      "bathrooms",
+      "and",
+      "open",
+      "kitchen"
+    ],
+    "labels": [
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "2 bedroom house with 3 bathrooms and open kitchen"
+  },
+  {
+    "tokens": [
+      "Design",
+      "a",
+      "Vastu-compliant",
+      "2",
+      "BHK",
+      "home",
+      "with",
+      "kitchen",
+      "in",
+      "southeast"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O"
+    ],
+    "text": "Design a Vastu-compliant 2 BHK home with kitchen in southeast"
+  },
+  {
+    "tokens": [
+      "Not",
+      "too",
+      "big,",
+      "2000",
+      "sqft",
+      "maximum,",
+      "need",
+      "1",
+      "rooms",
+      "and",
+      "2",
+      "baths"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+    ],
+    "text": "Not too big, 2000 sqft maximum, need 1 rooms and 2 baths"
+  },
+  {
+    "tokens": [
+      "I",
+      "want",
+      "a",
+      "1BHK",
+      "flat",
+      "1500",
+      "sq",
+      "ft",
+      "south",
+      "facing"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "B-DIRECTION",
+      "O"
+    ],
+    "text": "I want a 1BHK flat 1500 sq ft south facing"
+  },
+  {
+    "tokens": [
+      "Something",
+      "around",
+      "1100",
+      "square",
+      "feet,",
+      "2",
+      "BHK",
+      "is",
+      "fine,",
+      "I",
+      "prefer",
+      "north-facing",
+      "facing"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "B-AREA_VALUE",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+    ],
+    "text": "Something around 1100 square feet, 2 BHK is fine, I prefer north-facing facing"
+  },
+  {
+    "tokens": [
+      "Not",
+      "too",
+      "big,",
+      "700",
+      "sqft",
+      "maximum,",
+      "need",
+      "3",
+      "rooms",
+      "and",
+      "4",
+      "baths"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+    ],
+    "text": "Not too big, 700 sqft maximum, need 3 rooms and 4 baths"
+  },
+  {
+    "tokens": [
+      "4",
+      "bedroom",
+      "house",
+      "with",
+      "1",
+      "bathrooms",
+      "and",
+      "closed",
+      "kitchen"
+    ],
+    "labels": [
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "4 bedroom house with 1 bathrooms and closed kitchen"
+  },
+  {
+    "tokens": [
+      "2BHK",
+      "flat",
+      "with",
+      "pooja",
+      "room",
+      "near",
+      "entrance,",
+      "east",
+      "facing,",
+      "700",
+      "sqft"
+    ],
+    "labels": [
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "B-DIRECTION",
+      "O",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "2BHK flat with pooja room near entrance, east facing, 700 sqft"
+  },
+  {
+    "tokens": [
+      "I",
+      "want",
+      "3",
+      "bedrooms,",
+      "3",
+      "washrooms,",
+      "a",
+      "pooja",
+      "room",
+      "and",
+      "balcony"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "I want 3 bedrooms, 3 washrooms, a pooja room and balcony"
+  },
+  {
+    "tokens": [
+      "Build",
+      "me",
+      "a",
+      "3",
+      "BHK",
+      "bungalow",
+      "modern",
+      "style",
+      "1200",
+      "sqft"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "B-STYLE",
+      "O",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "Build me a 3 BHK bungalow modern style 1200 sqft"
+  },
+  {
+    "tokens": [
+      "Design",
+      "a",
+      "4BHK",
+      "apartment",
+      "under",
+      "800",
+      "square",
+      "feet"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-AREA_VALUE",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "Design a 4BHK apartment under 800 square feet"
+  },
+  {
+    "tokens": [
+      "I",
+      "want",
+      "a",
+      "1BHK",
+      "flat",
+      "1000",
+      "sq",
+      "ft",
+      "south-facing",
+      "facing"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "O"
+    ],
+    "text": "I want a 1BHK flat 1000 sq ft south-facing facing"
+  },
+  {
+    "tokens": [
+      "Design",
+      "a",
+      "3",
+      "BHK",
+      "apartment",
+      "under",
+      "2000",
+      "square",
+      "feet"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-AREA_VALUE",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "Design a 3 BHK apartment under 2000 square feet"
+  },
+  {
+    "tokens": [
+      "I",
+      "want",
+      "2",
+      "bedrooms,",
+      "1",
+      "washrooms,",
+      "a",
+      "pooja",
+      "room",
+      "and",
+      "balcony"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "I want 2 bedrooms, 1 washrooms, a pooja room and balcony"
+  },
+  {
+    "tokens": [
+      "Luxury",
+      "villa",
+      "style",
+      "3BHK",
+      "400",
+      "sqft",
+      "with",
+      "garden",
+      "and",
+      "garage"
+    ],
+    "labels": [
+      "B-STYLE",
+      "B-STYLE",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "Luxury villa style 3BHK 400 sqft with garden and garage"
+  },
+  {
+    "tokens": [
+      "3BHK",
+      "with",
+      "servant",
+      "quarters,",
+      "2",
+      "attached",
+      "bathrooms,",
+      "south",
+      "facing"
+    ],
+    "labels": [
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-DIRECTION",
+      "O"
+    ],
+    "text": "3BHK with servant quarters, 2 attached bathrooms, south facing"
+  },
+  {
+    "tokens": [
+      "4",
+      "bedroom",
+      "house",
+      "with",
+      "4",
+      "bathrooms",
+      "and",
+      "open",
+      "kitchen"
+    ],
+    "labels": [
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "4 bedroom house with 4 bathrooms and open kitchen"
+  },
+  {
+    "tokens": [
+      "2BHK",
+      "flat",
+      "with",
+      "pooja",
+      "room",
+      "near",
+      "entrance,",
+      "east",
+      "facing,",
+      "1600",
+      "sqft"
+    ],
+    "labels": [
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "B-DIRECTION",
+      "O",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "2BHK flat with pooja room near entrance, east facing, 1600 sqft"
+  },
+  {
+    "tokens": [
+      "I",
+      "need",
+      "a",
+      "4BHK",
+      "house",
+      "with",
+      "1",
+      "bathrooms"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "I need a 4BHK house with 1 bathrooms"
+  },
+  {
+    "tokens": [
+      "Design",
+      "a",
+      "Vastu-compliant",
+      "3BHK",
+      "home",
+      "with",
+      "kitchen",
+      "in",
+      "southeast"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O"
+    ],
+    "text": "Design a Vastu-compliant 3BHK home with kitchen in southeast"
+  },
+  {
+    "tokens": [
+      "3",
+      "bedroom",
+      "house",
+      "with",
+      "1",
+      "bathrooms",
+      "and",
+      "closed",
+      "kitchen"
+    ],
+    "labels": [
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "3 bedroom house with 1 bathrooms and closed kitchen"
+  },
+  {
+    "tokens": [
+      "I",
+      "am",
+      "planning",
+      "a",
+      "contemporary",
+      "3BHK",
+      "house",
+      "1800",
+      "sqft",
+      "south",
+      "facing",
+      "with",
+      "pooja",
+      "room"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-STYLE",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "B-DIRECTION",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O"
+    ],
+    "text": "I am planning a contemporary 3BHK house 1800 sqft south facing with pooja room"
+  },
+  {
+    "tokens": [
+      "Design",
+      "a",
+      "Vastu-compliant",
+      "4BHK",
+      "home",
+      "with",
+      "kitchen",
+      "in",
+      "southeast"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O"
+    ],
+    "text": "Design a Vastu-compliant 4BHK home with kitchen in southeast"
+  },
+  {
+    "tokens": [
+      "I",
+      "want",
+      "3",
+      "bedrooms,",
+      "4",
+      "washrooms,",
+      "a",
+      "pooja",
+      "room",
+      "and",
+      "balcony"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "I want 3 bedrooms, 4 washrooms, a pooja room and balcony"
+  },
+  {
+    "tokens": [
+      "Luxury",
+      "villa",
+      "style",
+      "1",
+      "BHK",
+      "900",
+      "sqft",
+      "with",
+      "garden",
+      "and",
+      "garage"
+    ],
+    "labels": [
+      "B-STYLE",
+      "B-STYLE",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "Luxury villa style 1 BHK 900 sqft with garden and garage"
+  },
+  {
+    "tokens": [
+      "2BHK",
+      "flat",
+      "with",
+      "pooja",
+      "room",
+      "near",
+      "entrance,",
+      "east",
+      "facing,",
+      "1400",
+      "sqft"
+    ],
+    "labels": [
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "B-DIRECTION",
+      "O",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "2BHK flat with pooja room near entrance, east facing, 1400 sqft"
+  },
+  {
+    "tokens": [
+      "Design",
+      "a",
+      "Vastu-compliant",
+      "4BHK",
+      "home",
+      "with",
+      "kitchen",
+      "in",
+      "southeast"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O"
+    ],
+    "text": "Design a Vastu-compliant 4BHK home with kitchen in southeast"
+  },
+  {
+    "tokens": [
+      "I",
+      "want",
+      "2",
+      "bedrooms,",
+      "1",
+      "washrooms,",
+      "a",
+      "pooja",
+      "room",
+      "and",
+      "balcony"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "I want 2 bedrooms, 1 washrooms, a pooja room and balcony"
+  },
+  {
+    "tokens": [
+      "Compact",
+      "2",
+      "BHK",
+      "flat",
+      "400",
+      "square",
+      "feet",
+      "modular",
+      "kitchen",
+      "balcony"
+    ],
+    "labels": [
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "B-ROOM_TYPE",
+      "B-ROOM_TYPE"
+    ],
+    "text": "Compact 2 BHK flat 400 square feet modular kitchen balcony"
+  },
+  {
+    "tokens": [
+      "Not",
+      "too",
+      "big,",
+      "1600",
+      "sqft",
+      "maximum,",
+      "need",
+      "3",
+      "rooms",
+      "and",
+      "2",
+      "baths"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+    ],
+    "text": "Not too big, 1600 sqft maximum, need 3 rooms and 2 baths"
+  },
+  {
+    "tokens": [
+      "Build",
+      "me",
+      "a",
+      "1",
+      "BHK",
+      "bungalow",
+      "villa",
+      "style",
+      "600",
+      "sqft"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "B-STYLE",
+      "O",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "Build me a 1 BHK bungalow villa style 600 sqft"
+  },
+  {
+    "tokens": [
+      "I",
+      "need",
+      "a",
+      "1",
+      "BHK",
+      "house",
+      "with",
+      "1",
+      "bathrooms"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "I need a 1 BHK house with 1 bathrooms"
+  },
+  {
+    "tokens": [
+      "2BHK",
+      "flat",
+      "with",
+      "pooja",
+      "room",
+      "near",
+      "entrance,",
+      "south",
+      "facing,",
+      "1600",
+      "sqft"
+    ],
+    "labels": [
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "B-DIRECTION",
+      "O",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "2BHK flat with pooja room near entrance, south facing, 1600 sqft"
+  },
+  {
+    "tokens": [
+      "I",
+      "am",
+      "planning",
+      "a",
+      "villa",
+      "1",
+      "BHK",
+      "house",
+      "2000",
+      "sqft",
+      "south-facing",
+      "facing",
+      "with",
+      "pooja",
+      "room"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-STYLE",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O"
+    ],
+    "text": "I am planning a villa 1 BHK house 2000 sqft south-facing facing with pooja room"
+  },
+  {
+    "tokens": [
+      "I",
+      "need",
+      "a",
+      "2",
+      "BHK",
+      "house",
+      "with",
+      "1",
+      "bathrooms"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "I need a 2 BHK house with 1 bathrooms"
+  },
+  {
+    "tokens": [
+      "Not",
+      "too",
+      "big,",
+      "900",
+      "sqft",
+      "maximum,",
+      "need",
+      "4",
+      "rooms",
+      "and",
+      "4",
+      "baths"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+    ],
+    "text": "Not too big, 900 sqft maximum, need 4 rooms and 4 baths"
+  },
+  {
+    "tokens": [
+      "I",
+      "want",
+      "1",
+      "bedrooms,",
+      "2",
+      "washrooms,",
+      "a",
+      "pooja",
+      "room",
+      "and",
+      "balcony"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "I want 1 bedrooms, 2 washrooms, a pooja room and balcony"
+  },
+  {
+    "tokens": [
+      "Not",
+      "too",
+      "big,",
+      "1400",
+      "sqft",
+      "maximum,",
+      "need",
+      "3",
+      "rooms",
+      "and",
+      "3",
+      "baths"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+    ],
+    "text": "Not too big, 1400 sqft maximum, need 3 rooms and 3 baths"
+  },
+  {
+    "tokens": [
+      "1",
+      "bedroom",
+      "house",
+      "with",
+      "2",
+      "bathrooms",
+      "and",
+      "modular",
+      "kitchen"
+    ],
+    "labels": [
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "1 bedroom house with 2 bathrooms and modular kitchen"
+  },
+  {
+    "tokens": [
+      "Design",
+      "a",
+      "2",
+      "BHK",
+      "apartment",
+      "under",
+      "1100",
+      "square",
+      "feet"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-AREA_VALUE",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "Design a 2 BHK apartment under 1100 square feet"
+  },
+  {
+    "tokens": [
+      "Design",
+      "a",
+      "Vastu-compliant",
+      "3",
+      "BHK",
+      "home",
+      "with",
+      "kitchen",
+      "in",
+      "southeast"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O"
+    ],
+    "text": "Design a Vastu-compliant 3 BHK home with kitchen in southeast"
+  },
+  {
+    "tokens": [
+      "Design",
+      "a",
+      "Vastu-compliant",
+      "4BHK",
+      "home",
+      "with",
+      "kitchen",
+      "in",
+      "southeast"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O"
+    ],
+    "text": "Design a Vastu-compliant 4BHK home with kitchen in southeast"
+  },
+  {
+    "tokens": [
+      "I",
+      "need",
+      "a",
+      "3BHK",
+      "house",
+      "with",
+      "1",
+      "bathrooms"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "I need a 3BHK house with 1 bathrooms"
+  },
+  {
+    "tokens": [
+      "4BHK",
+      "chahiye,",
+      "pooja",
+      "room",
+      "ke",
+      "saath,",
+      "south-facing",
+      "facing,",
+      "700",
+      "sqft"
+    ],
+    "labels": [
+      "B-ROOM_COUNT",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "4BHK chahiye, pooja room ke saath, south-facing facing, 700 sqft"
+  },
+  {
+    "tokens": [
+      "Luxury",
+      "villa",
+      "style",
+      "1",
+      "BHK",
+      "600",
+      "sqft",
+      "with",
+      "garden",
+      "and",
+      "garage"
+    ],
+    "labels": [
+      "B-STYLE",
+      "B-STYLE",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "Luxury villa style 1 BHK 600 sqft with garden and garage"
+  },
+  {
+    "tokens": [
+      "Something",
+      "around",
+      "400",
+      "square",
+      "feet,",
+      "2BHK",
+      "is",
+      "fine,",
+      "I",
+      "prefer",
+      "north-facing",
+      "facing"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "B-AREA_VALUE",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+    ],
+    "text": "Something around 400 square feet, 2BHK is fine, I prefer north-facing facing"
+  },
+  {
+    "tokens": [
+      "Not",
+      "too",
+      "big,",
+      "500",
+      "sqft",
+      "maximum,",
+      "need",
+      "2",
+      "rooms",
+      "and",
+      "1",
+      "baths"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+    ],
+    "text": "Not too big, 500 sqft maximum, need 2 rooms and 1 baths"
+  },
+  {
+    "tokens": [
+      "3BHK",
+      "with",
+      "servant",
+      "quarters,",
+      "1",
+      "attached",
+      "bathrooms,",
+      "south",
+      "facing"
+    ],
+    "labels": [
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-DIRECTION",
+      "O"
+    ],
+    "text": "3BHK with servant quarters, 1 attached bathrooms, south facing"
+  },
+  {
+    "tokens": [
+      "Not",
+      "too",
+      "big,",
+      "1500",
+      "sqft",
+      "maximum,",
+      "need",
+      "4",
+      "rooms",
+      "and",
+      "4",
+      "baths"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+    ],
+    "text": "Not too big, 1500 sqft maximum, need 4 rooms and 4 baths"
+  },
+  {
+    "tokens": [
+      "2",
+      "bedroom",
+      "house",
+      "with",
+      "1",
+      "bathrooms",
+      "and",
+      "modular",
+      "kitchen"
+    ],
+    "labels": [
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "2 bedroom house with 1 bathrooms and modular kitchen"
+  },
+  {
+    "tokens": [
+      "Something",
+      "around",
+      "1600",
+      "square",
+      "feet,",
+      "2BHK",
+      "is",
+      "fine,",
+      "I",
+      "prefer",
+      "north-facing",
+      "facing"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "B-AREA_VALUE",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+    ],
+    "text": "Something around 1600 square feet, 2BHK is fine, I prefer north-facing facing"
+  },
+  {
+    "tokens": [
+      "2BHK",
+      "flat",
+      "with",
+      "pooja",
+      "room",
+      "near",
+      "entrance,",
+      "north",
+      "facing,",
+      "2400",
+      "sqft"
+    ],
+    "labels": [
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "B-DIRECTION",
+      "O",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "2BHK flat with pooja room near entrance, north facing, 2400 sqft"
+  },
+  {
+    "tokens": [
+      "Build",
+      "me",
+      "a",
+      "2",
+      "BHK",
+      "bungalow",
+      "modern",
+      "style",
+      "2400",
+      "sqft"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "B-STYLE",
+      "O",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "Build me a 2 BHK bungalow modern style 2400 sqft"
+  },
+  {
+    "tokens": [
+      "Something",
+      "around",
+      "2400",
+      "square",
+      "feet,",
+      "1",
+      "BHK",
+      "is",
+      "fine,",
+      "I",
+      "prefer",
+      "east",
+      "facing"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "B-AREA_VALUE",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-DIRECTION",
+      "O"
+    ],
+    "text": "Something around 2400 square feet, 1 BHK is fine, I prefer east facing"
+  },
+  {
+    "tokens": [
+      "Not",
+      "too",
+      "big,",
+      "2400",
+      "sqft",
+      "maximum,",
+      "need",
+      "1",
+      "rooms",
+      "and",
+      "2",
+      "baths"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+    ],
+    "text": "Not too big, 2400 sqft maximum, need 1 rooms and 2 baths"
+  },
+  {
+    "tokens": [
+      "2",
+      "bedroom",
+      "house",
+      "with",
+      "1",
+      "bathrooms",
+      "and",
+      "closed",
+      "kitchen"
+    ],
+    "labels": [
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "B-ROOM_TYPE"
+    ],
+    "text": "2 bedroom house with 1 bathrooms and closed kitchen"
+  },
+  {
+    "tokens": [
+      "Not",
+      "too",
+      "big,",
+      "400",
+      "sqft",
+      "maximum,",
+      "need",
+      "3",
+      "rooms",
+      "and",
+      "2",
+      "baths"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+    ],
+    "text": "Not too big, 400 sqft maximum, need 3 rooms and 2 baths"
+  },
+  {
+    "tokens": [
+      "Something",
+      "around",
+      "600",
+      "square",
+      "feet,",
+      "2",
+      "BHK",
+      "is",
+      "fine,",
+      "I",
+      "prefer",
+      "northeast",
+      "facing"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "B-AREA_VALUE",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-DIRECTION",
+      "O"
+    ],
+    "text": "Something around 600 square feet, 2 BHK is fine, I prefer northeast facing"
+  },
+  {
+    "tokens": [
+      "Compact",
+      "4BHK",
+      "flat",
+      "500",
+      "square",
+      "feet",
+      "modular",
+      "kitchen",
+      "balcony"
+    ],
+    "labels": [
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "B-AREA_UNIT",
+      "O",
+      "B-ROOM_TYPE",
+      "B-ROOM_TYPE"
+    ],
+    "text": "Compact 4BHK flat 500 square feet modular kitchen balcony"
+  },
+  {
+    "tokens": [
+      "Build",
+      "me",
+      "a",
+      "2BHK",
+      "bungalow",
+      "modern",
+      "style",
+      "900",
+      "sqft"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "O",
+      "B-STYLE",
+      "O",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "Build me a 2BHK bungalow modern style 900 sqft"
+  },
+  {
+    "tokens": [
+      "2BHK",
+      "flat",
+      "with",
+      "pooja",
+      "room",
+      "near",
+      "entrance,",
+      "east",
+      "facing,",
+      "1800",
+      "sqft"
+    ],
+    "labels": [
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "B-ROOM_TYPE",
+      "O",
+      "O",
+      "O",
+      "B-DIRECTION",
+      "O",
+      "O",
+      "B-AREA_UNIT"
+    ],
+    "text": "2BHK flat with pooja room near entrance, east facing, 1800 sqft"
+  },
+  {
+    "tokens": [
+      "Something",
+      "around",
+      "400",
+      "square",
+      "feet,",
+      "2",
+      "BHK",
+      "is",
+      "fine,",
+      "I",
+      "prefer",
+      "east",
+      "facing"
+    ],
+    "labels": [
+      "O",
+      "O",
+      "B-AREA_VALUE",
+      "O",
+      "O",
+      "B-ROOM_COUNT",
+      "B-ROOM_COUNT",
+      "O",
+      "O",
+      "O",
+      "O",
+      "B-DIRECTION",
+      "O"
+    ],
+    "text": "Something around 400 square feet, 2 BHK is fine, I prefer east facing"
+  }
+]
