@@ -82,6 +82,7 @@ if _weights_path.exists():
 def generate_floorplan(
     constraints: ExtractedConstraints,
     vastu_mode: bool = True,
+    variation: int = 0,
 ) -> FloorPlanResponse:
     """
     Generate floor plan using HouseGAN++ or SVG fallback.
@@ -89,6 +90,7 @@ def generate_floorplan(
     Args:
         constraints: Architectural constraints
         vastu_mode: Place rooms per Vastu zones when True
+        variation: Layout variation seed (0 = default deterministic layout)
 
     Returns:
         FloorPlanResponse with SVG and room data
@@ -104,7 +106,7 @@ def generate_floorplan(
         except Exception as exc:
             logger.warning("HouseGAN generation failed: %s — SVG fallback", exc)
 
-    svg, rooms = generate_svg_floorplan(constraints, vastu_mode=vastu_mode)
+    svg, rooms = generate_svg_floorplan(constraints, vastu_mode=vastu_mode, variation=variation)
     elapsed = (time.perf_counter() - start) * 1000
 
     return FloorPlanResponse(

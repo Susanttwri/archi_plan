@@ -170,6 +170,7 @@ class RoomData(BaseModel):
 class FloorPlanRequest(BaseModel):
     constraints: ExtractedConstraints
     vastu_mode: bool = True
+    variation: int = Field(0, ge=0, le=999, description="Layout variation seed")
 
 
 class FloorPlanResponse(BaseModel):
@@ -202,11 +203,16 @@ class RefineResponse(BaseModel):
 
 class HistoryEntry(BaseModel):
     id: int
+    name: Optional[str] = None
     input_text: str
     constraints_json: Dict[str, Any]
     vastu_score: Optional[int] = None
     cost_total: Optional[float] = None
     created_at: str
+
+
+class RenameHistoryRequest(BaseModel):
+    name: str
 
 
 class HealthResponse(BaseModel):

@@ -2,9 +2,18 @@
 // Purpose: Extracted JSON constraints display
 
 import PropTypes from 'prop-types';
+import { SkeletonRows } from './Skeleton';
 
-export default function ConstraintDisplay({ constraints }) {
+export default function ConstraintDisplay({ constraints, loading }) {
   if (!constraints) {
+    if (loading) {
+      return (
+        <div className="panel constraint-display">
+          <h3>Extracted Constraints</h3>
+          <SkeletonRows rows={6} />
+        </div>
+      );
+    }
     return <div className="panel empty">No constraints extracted yet.</div>;
   }
 
@@ -65,4 +74,5 @@ export default function ConstraintDisplay({ constraints }) {
 
 ConstraintDisplay.propTypes = {
   constraints: PropTypes.object,
+  loading: PropTypes.bool,
 };

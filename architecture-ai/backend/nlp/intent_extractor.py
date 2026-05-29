@@ -55,7 +55,7 @@ ROOM_KEYWORDS = {
     "garden": ["garden"],
     "garage": ["garage", "parking"],
     "store_room": ["store room", "utility room"],
-    "dining_room": ["dining room"],
+    "dining_room": ["dining room", "dining"],
     "living_room": ["living room", "drawing room", "hall"],
 }
 

@@ -25,7 +25,7 @@ export default function Sidebar({ activeTab, onTabChange, onQuickPrompt, history
       <div className="sidebar-brand">
         <img src="/src/assets/logo.svg" alt="ArchVastu" className="logo-icon" onError={(e) => { e.target.style.display = 'none'; }} />
         <h2>ArchVastu AI</h2>
-        <p className="subtitle">BIS685 · ISE · Atria</p>
+        <p className="subtitle">Text & Voice to 3D Architecture</p>
       </div>
 
       <nav className="sidebar-nav">

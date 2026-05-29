@@ -9,7 +9,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-**BIS685 Capstone Project · ISE Department · Atria Institute of Technology · 2026**
+**Text & Voice to 3D Architecture Generator · 2026**
 
 *Convert natural language into complete architectural floor plans with 2D blueprints, interactive 3D models, Vastu analysis, and cost estimates — in seconds.*
 
@@ -374,8 +374,7 @@ ArchVastu AI democratises access to architectural design tools by combining AI, 
 ## Author
 
 **Susant Tiwari**
-BIS685 Capstone Project · Information Science & Engineering
-Atria Institute of Technology, Bengaluru · 2026
+Text & Voice to 3D Architecture Generator · 2026
 
 ---
 

@@ -104,6 +104,7 @@ export default function ChatInterface({
       {showVoice && (
         <VoiceInput
           onTranscription={(text) => onInputChange?.(text)}
+          onCommand={(text) => { setShowVoice(false); onSend(text); }}
           disabled={thinking}
         />
       )}

@@ -45,8 +45,8 @@ export function useFloorPlanAPI() {
     return run(() => api.post('/transcribe', form).then((r) => r.data));
   }, [run]);
 
-  const generateFloorplan = useCallback((constraints) =>
-    run(() => api.post('/generate-floorplan', { constraints, vastu_mode: true }).then((r) => r.data)), [run]);
+  const generateFloorplan = useCallback((constraints, variation = 0) =>
+    run(() => api.post('/generate-floorplan', { constraints, vastu_mode: true, variation }).then((r) => r.data)), [run]);
 
   const vastuCheck = useCallback((constraints, roomPositions) =>
     run(() => api.post('/vastu-check', { constraints, room_positions: roomPositions }).then((r) => r.data)), [run]);
@@ -65,6 +65,9 @@ export function useFloorPlanAPI() {
 
   const deleteHistory = useCallback((id) =>
     run(() => api.delete(`/history/${id}`).then((r) => r.data)), [run]);
+
+  const renameHistory = useCallback((id, name) =>
+    run(() => api.patch(`/history/${id}/name`, { name }).then((r) => r.data)), [run]);
 
   const healthCheck = useCallback(() =>
     api.get('/health').then((r) => r.data).catch(() => ({ status: 'offline' })), []);
@@ -90,6 +93,7 @@ export function useFloorPlanAPI() {
     generate3D,
     getHistory,
     deleteHistory,
+    renameHistory,
     healthCheck,
     runDemo,
   };

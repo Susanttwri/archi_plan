@@ -3,9 +3,9 @@
 
 import { useRef } from 'react';
 import PropTypes from 'prop-types';
-import { Download } from 'lucide-react';
+import { Download, RefreshCw } from 'lucide-react';
 
-export default function FloorPlanView({ svg, roomData }) {
+export default function FloorPlanView({ svg, roomData, onRegenerate, regenerating, loading }) {
   const containerRef = useRef(null);
 
   const downloadSVG = () => {
@@ -46,6 +46,14 @@ export default function FloorPlanView({ svg, roomData }) {
   };
 
   if (!svg) {
+    if (loading) {
+      return (
+        <div className="panel floor-plan">
+          <div className="panel-header"><h3>2D Floor Plan</h3></div>
+          <div className="skeleton-block" style={{ height: 320 }} />
+        </div>
+      );
+    }
     return (
       <div className="panel floor-plan empty">
         <p>Floor plan will appear here after generation.</p>
@@ -58,6 +66,11 @@ export default function FloorPlanView({ svg, roomData }) {
       <div className="panel-header">
         <h3>2D Floor Plan</h3>
         <div className="actions">
+          {onRegenerate && (
+            <button type="button" onClick={onRegenerate} disabled={regenerating} title="Generate a different layout">
+              <RefreshCw size={16} className={regenerating ? 'spin' : ''} /> Regenerate
+            </button>
+          )}
           <button type="button" onClick={downloadSVG} title="Download SVG"><Download size={16} /> SVG</button>
           <button type="button" onClick={downloadPNG} title="Download PNG"><Download size={16} /> PNG</button>
         </div>
@@ -82,4 +95,7 @@ export default function FloorPlanView({ svg, roomData }) {
 FloorPlanView.propTypes = {
   svg: PropTypes.string,
   roomData: PropTypes.array,
+  onRegenerate: PropTypes.func,
+  regenerating: PropTypes.bool,
+  loading: PropTypes.bool,
 };

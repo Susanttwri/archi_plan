@@ -5,7 +5,8 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import PropTypes from 'prop-types';
 import * as THREE from 'three';
-import { RotateCcw, Eye, Box, Maximize2, Layers } from 'lucide-react';
+import { RotateCcw, Eye, Box, Maximize2, Layers, Download } from 'lucide-react';
+import { exportSceneToGLTF } from '../utils/exportGLTF';
 
 // ── Coordinate mapping ─────────────────────────────────────────
 const SVG_W  = 800;
@@ -347,7 +348,7 @@ function addFurniture(scene, room, cx, cz, rw, rd) {
 }
 
 // ── Build full scene ───────────────────────────────────────────
-function buildScene(roomData) {
+export function buildScene(roomData) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x1a1a2e);
   scene.fog = new THREE.FogExp2(0x1a1a2e, 0.018);
@@ -374,7 +375,7 @@ function buildScene(roomData) {
     spin.position.set(0, 2, 0);
     spin.userData.isSpin = true;
     scene.add(spin);
-    return { scene, meshes: [] };
+    return { scene, meshes: [], spinMesh: spin };
   }
 
   const meshes = [];
@@ -418,15 +419,64 @@ function buildScene(roomData) {
       scene.add(w);
     });
 
-    // Door opening indicator (small dark arch at bottom-center of front wall)
-    const doorW = Math.min(rw * 0.28, 0.9);
-    const doorH = Math.min(WALL_H * 0.72, 2.1);
-    const doorGap = new THREE.Mesh(
-      new THREE.BoxGeometry(doorW, doorH, WALL_T + 0.02),
-      new THREE.MeshStandardMaterial({ color: 0x2a2010, roughness: 0.9 })
+    // Door — a real wooden door leaf with frame + handle on the front wall.
+    const doorW = Math.min(rw * 0.30, 0.95);
+    const doorH = Math.min(WALL_H * 0.78, 2.1);
+    const doorZ = cz + rd / 2;
+
+    const doorFrame = new THREE.Mesh(
+      new THREE.BoxGeometry(doorW + 0.14, doorH + 0.12, WALL_T + 0.05),
+      new THREE.MeshStandardMaterial({ color: 0x5b4226, roughness: 0.7 })
     );
-    doorGap.position.set(cx, SLAB + doorH / 2, cz + rd / 2);
-    scene.add(doorGap);
+    doorFrame.position.set(cx, SLAB + (doorH + 0.12) / 2, doorZ);
+    scene.add(doorFrame);
+
+    const doorLeaf = new THREE.Mesh(
+      new THREE.BoxGeometry(doorW, doorH, WALL_T + 0.08),
+      new THREE.MeshStandardMaterial({ color: 0x8a5a2b, roughness: 0.5, metalness: 0.05 })
+    );
+    doorLeaf.position.set(cx, SLAB + doorH / 2, doorZ);
+    doorLeaf.castShadow = true;
+    scene.add(doorLeaf);
+
+    const handle = new THREE.Mesh(
+      new THREE.SphereGeometry(0.05, 10, 10),
+      new THREE.MeshStandardMaterial({ color: 0xe8d28a, metalness: 0.85, roughness: 0.25 })
+    );
+    handle.position.set(cx + doorW * 0.34, SLAB + doorH * 0.5, doorZ + (WALL_T + 0.08) * 0.5);
+    scene.add(handle);
+
+    // Window — translucent glass pane with frame on the back wall (skip bathrooms).
+    if (room.type !== 'bathroom' && rw > 1.6) {
+      const winW = Math.min(rw * 0.48, 1.7);
+      const winH = Math.min(WALL_H * 0.4, 1.1);
+      const winY = SLAB + WALL_H * 0.55;
+      const winZ = cz - rd / 2;
+
+      const winFrame = new THREE.Mesh(
+        new THREE.BoxGeometry(winW + 0.12, winH + 0.12, WALL_T * 0.6),
+        new THREE.MeshStandardMaterial({ color: 0xece8e0, roughness: 0.6 })
+      );
+      winFrame.position.set(cx, winY, winZ);
+      scene.add(winFrame);
+
+      const glass = new THREE.Mesh(
+        new THREE.BoxGeometry(winW, winH, WALL_T * 0.35),
+        new THREE.MeshStandardMaterial({
+          color: 0x9fd4ef, transparent: true, opacity: 0.45,
+          roughness: 0.1, metalness: 0.1, emissive: 0x244a66, emissiveIntensity: 0.18,
+        })
+      );
+      glass.position.set(cx, winY, winZ - 0.01);
+      scene.add(glass);
+
+      const mullion = new THREE.Mesh(
+        new THREE.BoxGeometry(0.04, winH, WALL_T * 0.62),
+        new THREE.MeshStandardMaterial({ color: 0xece8e0 })
+      );
+      mullion.position.set(cx, winY, winZ);
+      scene.add(mullion);
+    }
 
     // Ceiling (very transparent)
     const ceil = new THREE.Mesh(
@@ -440,11 +490,39 @@ function buildScene(roomData) {
     addFurniture(scene, room, cx, cz, rw, rd);
   });
 
-  return { scene, meshes };
+  // Staircase for larger / duplex-scale homes (proxy: many rooms).
+  if (roomData.length >= 7) {
+    const anchor = roomData.find((r) => r.type === 'living_room') || roomData[0];
+    const sx = (anchor.x + anchor.width / 2 - SVG_W / 2) * SCALE;
+    const sz = (anchor.y + anchor.height / 2 - SVG_H / 2) * SCALE;
+    addStaircase(scene, sx, sz);
+  }
+
+  return { scene, meshes, spinMesh: null };
+}
+
+// ── Staircase (steps + railing) ────────────────────────────────
+function addStaircase(scene, x, z) {
+  const steps = 9;
+  const stepW = 1.0, stepD = 0.26;
+  const stepH = WALL_H / steps;
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0x7a5230, roughness: 0.6 });
+  for (let i = 0; i < steps; i++) {
+    const s = new THREE.Mesh(new THREE.BoxGeometry(stepW, stepH, stepD), woodMat.clone());
+    s.position.set(x, SLAB + stepH / 2 + i * stepH, z - i * stepD);
+    s.castShadow = s.receiveShadow = true;
+    scene.add(s);
+  }
+  // Simple railing on one side
+  const railMat = new THREE.MeshStandardMaterial({ color: 0x4a3520, roughness: 0.5 });
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.06, steps * stepD), railMat);
+  rail.position.set(x + stepW / 2, SLAB + WALL_H * 0.55, z - (steps * stepD) / 2 + stepD / 2);
+  rail.rotation.x = Math.atan2(WALL_H, steps * stepD);
+  scene.add(rail);
 }
 
 // ── Minimal orbit controls ─────────────────────────────────────
-function createControls(camera, canvas) {
+function createControls(camera, canvas, onChange) {
   let down = false, btn = 0;
   let prev = { x: 0, y: 0 };
   let sph  = { theta: Math.PI / 4, phi: 0.72, r: 16 };
@@ -459,6 +537,7 @@ function createControls(camera, canvas) {
       tgt.z + sph.r * Math.sin(sph.phi) * Math.cos(sph.theta)
     );
     camera.lookAt(tgt);
+    onChange?.();
   }
   sync();
 
@@ -542,26 +621,28 @@ export default function ThreeDViewer({ roomData, constraints, gltfUrl, loading }
     const camera = new THREE.PerspectiveCamera(48, W / H, 0.1, 200);
     cameraRef.current = camera;
 
-    const controls = createControls(camera, renderer.domElement);
+    // On-demand rendering: only paint a frame when something actually changes.
+    let needsRender = true;
+    let isVisible = true;
+    const requestRender = () => { needsRender = true; };
+
+    const controls = createControls(camera, renderer.domElement, requestRender);
     controls.setPreset('iso');
     controlsRef.current = controls;
 
-    const { scene, meshes } = buildScene(hasRooms ? roomData : []);
-    sceneRef.current = { scene, meshes };
+    const { scene, meshes, spinMesh } = buildScene(hasRooms ? roomData : []);
+    sceneRef.current = { scene, meshes, requestRender };
 
     // Lighting
     scene.add(new THREE.AmbientLight(0xfff8f0, 0.7));
     const sun = new THREE.DirectionalLight(0xfff5e8, 1.8);
     sun.position.set(14, 20, 10);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.set(1024, 1024);
     sun.shadow.camera.left = sun.shadow.camera.bottom = -20;
     sun.shadow.camera.right = sun.shadow.camera.top  =  20;
     sun.shadow.camera.far = 60;
     scene.add(sun);
-    // #region agent log
-    fetch('http://127.0.0.1:7933/ingest/7861c6ec-7fdf-4ecd-9436-1a24d200420e',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'f3cccf'},body:JSON.stringify({sessionId:'f3cccf',location:'ThreeDViewer.jsx:562',message:'PointLight position fix applied',data:{fix:'using .position.set() instead of Object.assign'},hypothesisId:'H-A',timestamp:Date.now()})}).catch(()=>{});
-    // #endregion
     const warm = new THREE.PointLight(0xffd080, 0.6, 25);
     warm.position.set(-8, 5, -6);
     scene.add(warm);
@@ -586,29 +667,64 @@ export default function ThreeDViewer({ roomData, constraints, gltfUrl, loading }
     }
     renderer.domElement.addEventListener('click', onClick);
 
-    // Resize
+    // Resize — only react when the size truly changed.
+    let lastW = W, lastH = H;
     const ro = new ResizeObserver(() => {
       const w = el.clientWidth, h = el.clientHeight;
+      if (!w || !h || (w === lastW && h === lastH)) return;
+      lastW = w; lastH = h;
       renderer.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      requestRender();
     });
     ro.observe(el);
 
-    // Loop
+    // Pause rendering entirely while the viewer is scrolled off-screen.
+    const io = new IntersectionObserver(
+      ([entry]) => { isVisible = entry.isIntersecting; if (isVisible) requestRender(); },
+      { threshold: 0.01 }
+    );
+    io.observe(el);
+
+    // Render loop — nearly free when idle; only paints when dirty or spinning.
     function animate() {
       rafRef.current = requestAnimationFrame(animate);
-      const spin = scene.getObjectByProperty('userData', o => o?.isSpin);
-      scene.traverse(o => { if (o.userData?.isSpin) o.rotation.y += 0.012; });
-      renderer.render(scene, camera);
+      if (!isVisible) return;
+      if (spinMesh) {
+        spinMesh.rotation.y += 0.012;
+        renderer.render(scene, camera);
+        return;
+      }
+      if (needsRender) {
+        needsRender = false;
+        renderer.render(scene, camera);
+      }
     }
     animate();
 
     return () => {
       cancelAnimationFrame(rafRef.current);
       ro.disconnect();
+      io.disconnect();
       renderer.domElement.removeEventListener('click', onClick);
+      // Free all GPU resources to prevent memory / WebGL-context leaks
+      // (the main cause of Chrome's GPU process crashing after several rebuilds).
+      scene.traverse((o) => {
+        if (o.geometry) o.geometry.dispose();
+        if (o.material) {
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          mats.forEach((m) => {
+            for (const k in m) {
+              const v = m[k];
+              if (v && v.isTexture) v.dispose();
+            }
+            m.dispose();
+          });
+        }
+      });
       renderer.dispose();
+      renderer.forceContextLoss();
       if (el) el.innerHTML = '';
       sceneRef.current = null;
     };
@@ -620,6 +736,7 @@ export default function ThreeDViewer({ roomData, constraints, gltfUrl, loading }
       if (o.isMesh && o.material && !o.userData.isSpin)
         o.material.wireframe = wireframe;
     });
+    sceneRef.current?.requestRender?.();
   }, [wireframe]);
 
   // ── Highlight selection ──────────────────────────────────────
@@ -631,11 +748,17 @@ export default function ThreeDViewer({ roomData, constraints, gltfUrl, loading }
         o.material.emissiveIntensity = sel ? 0.4 : 0;
       }
     });
+    sceneRef.current?.requestRender?.();
   }, [selectedId]);
 
   const applyPreset = useCallback((p) => {
     setPreset(p);
     controlsRef.current?.setPreset(p);
+  }, []);
+
+  const handleExportGLTF = useCallback(() => {
+    const s = sceneRef.current?.scene;
+    if (s) exportSceneToGLTF(s, 'archvastu-3d-model.glb').catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -668,7 +791,13 @@ export default function ThreeDViewer({ roomData, constraints, gltfUrl, loading }
         </div>
         <div className="viewer-badge-row">
           {hasRooms && <span className="badge success">Live</span>}
-          <button type="button" className="icon-btn-sm"
+          {hasRooms && (
+            <button type="button" className="icon-btn-sm" title="Download 3D model (.glb)"
+              onClick={handleExportGLTF}>
+              <Download size={15} />
+            </button>
+          )}
+          <button type="button" className="icon-btn-sm" title="Fullscreen"
             onClick={() => fullscreen ? document.exitFullscreen() : containerRef.current?.requestFullscreen()}>
             <Maximize2 size={15} />
           </button>

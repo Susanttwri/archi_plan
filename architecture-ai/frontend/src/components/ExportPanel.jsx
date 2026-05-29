@@ -3,8 +3,43 @@
 
 import PropTypes from 'prop-types';
 import { Download, FileText, Box } from 'lucide-react';
+import { buildScene } from './ThreeDViewer';
+import { exportSceneToGLTF } from '../utils/exportGLTF';
 
-export default function ExportPanel({ svg, gltfUrl, constraints, vastu, cost }) {
+export default function ExportPanel({ svg, gltfUrl, roomData, constraints, vastu, cost }) {
+  const hasRooms = roomData && roomData.length > 0;
+
+  const downloadGLTF = () => {
+    if (!hasRooms) return;
+    const { scene } = buildScene(roomData);
+    exportSceneToGLTF(scene, 'archvastu-3d-model.glb').catch(() => {});
+  };
+
+  const downloadPDF = async () => {
+    if (!constraints) return;
+    try {
+      const res = await fetch('/api/export-pdf', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          constraints,
+          quality_tier: cost?.quality_tier || 'standard',
+          city: cost?.city || 'bengaluru',
+        }),
+      });
+      if (!res.ok) throw new Error(`PDF failed (${res.status})`);
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'archvastu-report.pdf';
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      // Fall back to the text report if PDF service is unavailable.
+      downloadReport();
+    }
+  };
   const downloadSVG = () => {
     if (!svg) return;
     const blob = new Blob([svg], { type: 'image/svg+xml' });
@@ -32,7 +67,7 @@ COST ESTIMATE: ${cost?.grand_total_formatted || 'N/A'}
 EMI: ${cost?.emi_formatted || 'N/A'}
 
 ---
-ArchVastu AI | BIS685 | Atria Institute of Technology
+ArchVastu AI
     `.trim();
     const blob = new Blob([report], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
@@ -52,20 +87,20 @@ ArchVastu AI | BIS685 | Atria Institute of Technology
           <span>Floor Plan SVG</span>
           <small>Vector format</small>
         </button>
-        <button type="button" className="export-btn" onClick={downloadReport} disabled={!constraints}>
+        <button type="button" className="export-btn" onClick={downloadPDF} disabled={!constraints}>
           <FileText size={24} />
-          <span>Design Report</span>
-          <small>Text summary</small>
+          <span>PDF Report</span>
+          <small>Full design report</small>
         </button>
         <button
           type="button"
           className="export-btn"
-          onClick={() => gltfUrl && window.open(gltfUrl)}
-          disabled={!gltfUrl}
+          onClick={downloadGLTF}
+          disabled={!hasRooms}
         >
           <Box size={24} />
-          <span>3D Model GLTF</span>
-          <small>3D walkthrough</small>
+          <span>3D Model GLB</span>
+          <small>Open in Blender/Unity</small>
         </button>
       </div>
     </div>
@@ -75,6 +110,7 @@ ArchVastu AI | BIS685 | Atria Institute of Technology
 ExportPanel.propTypes = {
   svg: PropTypes.string,
   gltfUrl: PropTypes.string,
+  roomData: PropTypes.array,
   constraints: PropTypes.object,
   vastu: PropTypes.object,
   cost: PropTypes.object,

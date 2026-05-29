@@ -18,7 +18,7 @@ import aiofiles
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from floorplan.housegan_wrapper import generate_floorplan
@@ -29,6 +29,7 @@ from models.schemas import (
     HealthResponse,
     RefineRequest,
     RefineResponse,
+    RenameHistoryRequest,
     TextInputRequest,
     ThreeDRequest,
     ThreeDResponse,
@@ -40,7 +41,7 @@ from nlp.intent_extractor import extract_constraints
 from threed.blender_exporter import export_to_gltf
 from threed.wall_detector import detect_walls_from_image
 from utils.cost_estimator import estimate_cost
-from utils.database import delete_history, get_history, init_db, save_history
+from utils.database import delete_history, get_history, init_db, rename_history, save_history
 from utils.logger import setup_logging
 from utils.vastu_checker import check_vastu
 
@@ -150,8 +151,10 @@ async def api_extract_constraints(body: TextInputRequest):
 @app.post("/api/transcribe", response_model=TranscribeResponse)
 async def api_transcribe(audio: UploadFile = File(...)):
     """Transcribe audio using Whisper."""
-    allowed = {"audio/webm", "audio/wav", "audio/mpeg", "audio/mp3", "audio/ogg"}
-    if audio.content_type and audio.content_type not in allowed:
+    allowed_prefixes = ("audio/webm", "audio/wav", "audio/x-wav", "audio/mpeg",
+                         "audio/mp3", "audio/ogg", "audio/mp4")
+    ctype = (audio.content_type or "").split(";")[0].strip()
+    if ctype and not any(ctype.startswith(p) for p in allowed_prefixes):
         raise HTTPException(status_code=415, detail=f"Unsupported format: {audio.content_type}")
 
     data = await audio.read()
@@ -191,7 +194,7 @@ async def api_generate_floorplan(body: FloorPlanRequest):
             detail={"errors": body.constraints.validation_errors},
         )
     try:
-        result = generate_floorplan(body.constraints, vastu_mode=body.vastu_mode)
+        result = generate_floorplan(body.constraints, vastu_mode=body.vastu_mode, variation=body.variation)
         vastu = check_vastu(body.constraints)
         cost = estimate_cost(body.constraints)
         await save_history(
@@ -284,6 +287,25 @@ async def api_generate_3d(body: ThreeDRequest):
         )
 
 
+@app.post("/api/export-pdf")
+async def api_export_pdf(body: CostEstimateRequest):
+    """Generate a downloadable PDF design report."""
+    try:
+        from utils.pdf_generator import generate_pdf_report
+        vastu = check_vastu(body.constraints)
+        cost = estimate_cost(body.constraints, body.quality_tier.value, body.city)
+        pdf_bytes = generate_pdf_report(body.constraints, vastu, cost)
+        return Response(
+            content=pdf_bytes,
+            media_type="application/pdf",
+            headers={"Content-Disposition": "attachment; filename=archvastu-report.pdf"},
+        )
+    except ImportError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"PDF generation failed: {exc}") from exc
+
+
 @app.get("/api/history")
 async def api_history():
     """Get generation history."""
@@ -291,6 +313,18 @@ async def api_history():
         return await get_history(limit=20)
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@app.patch("/api/history/{entry_id}/name")
+async def api_rename_history(entry_id: int, body: RenameHistoryRequest):
+    """Rename a saved project in history."""
+    name = body.name.strip()[:80]
+    if not name:
+        raise HTTPException(status_code=422, detail="Name cannot be empty")
+    renamed = await rename_history(entry_id, name)
+    if not renamed:
+        raise HTTPException(status_code=404, detail="History entry not found")
+    return {"renamed": True, "id": entry_id, "name": name}
 
 
 @app.delete("/api/history/{entry_id}")

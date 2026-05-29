@@ -3,6 +3,7 @@
 
 import { useState, useCallback, useEffect } from 'react';
 import toast, { Toaster } from 'react-hot-toast';
+import { Pencil, Trash2 } from 'lucide-react';
 import Sidebar from './components/Sidebar';
 import ChatInterface from './components/ChatInterface';
 import ConstraintDisplay from './components/ConstraintDisplay';
@@ -11,6 +12,7 @@ import CostBreakdown from './components/CostBreakdown';
 import FloorPlanView from './components/FloorPlanView';
 import ThreeDViewer from './components/ThreeDViewer';
 import ExportPanel from './components/ExportPanel';
+import CompareVariants from './components/CompareVariants';
 import MetricsDashboard from './components/MetricsDashboard';
 import { useFloorPlanAPI } from './hooks/useFloorPlanAPI';
 import './App.css';
@@ -113,6 +115,47 @@ export default function App() {
     }
   };
 
+  const handleRename = useCallback(async (h) => {
+    const current = h.name || h.constraints_json?.bhk_label || '';
+    const name = window.prompt('Name this project:', current);
+    if (name == null) return;
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    try {
+      await api.renameHistory(h.id, trimmed);
+      const list = await api.getHistory();
+      setHistory(list);
+      toast.success('Project renamed');
+    } catch (err) {
+      toast.error(err.message.slice(0, 80));
+    }
+  }, [api]);
+
+  const handleDeleteHistory = useCallback(async (id) => {
+    try {
+      await api.deleteHistory(id);
+      setHistory((prev) => prev.filter((x) => x.id !== id));
+    } catch (err) {
+      toast.error(err.message.slice(0, 80));
+    }
+  }, [api]);
+
+  const handleRegenerate = useCallback(async () => {
+    if (!constraints || thinking) return;
+    setThinking(true);
+    try {
+      const variation = Math.floor(Math.random() * 900) + 1;
+      const fp = await api.generateFloorplan(constraints, variation);
+      setSvg(fp.svg);
+      setRoomData(fp.room_data || []);
+      toast.success('New layout variant generated!');
+    } catch (err) {
+      toast.error(err.message.slice(0, 80));
+    } finally {
+      setThinking(false);
+    }
+  }, [constraints, thinking, api]);
+
   return (
     <div className="app">
       <Toaster position="top-right" toastOptions={{ style: { background: '#161616', color: '#f0ede8' } }} />
@@ -158,9 +201,9 @@ export default function App() {
               </div>
 
               <div className="results-grid">
-                <ConstraintDisplay constraints={constraints} />
-                <VastuPanel report={vastu} />
-                <FloorPlanView svg={svg} roomData={roomData} />
+                <ConstraintDisplay constraints={constraints} loading={thinking} />
+                <VastuPanel report={vastu} loading={thinking} />
+                <FloorPlanView svg={svg} roomData={roomData} onRegenerate={handleRegenerate} regenerating={thinking} loading={thinking} />
                 <div className="room-list-panel panel">
                   <h3>Room Summary</h3>
                   {roomData.length === 0 ? (
@@ -181,33 +224,32 @@ export default function App() {
           )}
 
           {activeTab === 'variants' && (
-            <div className="panel">
-              <h2>Compare Variants</h2>
-              <p>Generate multiple design variants by refining your prompt:</p>
-              <div className="variant-chips">
-                {['Make kitchen open plan', 'Add balcony', 'Change to east facing', 'Premium finish cost'].map((v) => (
-                  <button key={v} type="button" className="suggestion-chip" onClick={() => handleSend(v)}>{v}</button>
-                ))}
-              </div>
-              {svg && <FloorPlanView svg={svg} roomData={roomData} />}
-            </div>
+            <CompareVariants constraints={constraints} />
           )}
 
           {activeTab === 'history' && (
             <div className="panel history-panel">
-              <h2>Generation History</h2>
+              <h2>Saved Projects</h2>
               {history.length === 0 ? (
                 <p>No history yet. Generate your first design!</p>
               ) : (
                 history.map((h) => (
                   <div key={h.id} className="history-item">
                     <div>
-                      <strong>{h.constraints_json?.bhk_label || h.input_text}</strong>
-                      <small>{h.created_at}</small>
+                      <strong>{h.name || h.constraints_json?.bhk_label || h.input_text}</strong>
+                      <small>{h.name ? `${h.constraints_json?.bhk_label || ''} · ` : ''}{new Date(h.created_at).toLocaleString()}</small>
                     </div>
                     <div className="history-meta">
                       {h.vastu_score && <span>Vastu: {h.vastu_score}</span>}
                       {h.cost_total && <span>₹{(h.cost_total / 100000).toFixed(1)}L</span>}
+                      <button type="button" className="history-action" title="Rename project"
+                        onClick={() => handleRename(h)}>
+                        <Pencil size={14} />
+                      </button>
+                      <button type="button" className="history-action danger" title="Delete project"
+                        onClick={() => handleDeleteHistory(h.id)}>
+                        <Trash2 size={14} />
+                      </button>
                     </div>
                   </div>
                 ))
@@ -216,7 +258,7 @@ export default function App() {
           )}
 
           {activeTab === 'export' && (
-            <ExportPanel svg={svg} gltfUrl={gltfUrl} constraints={constraints} vastu={vastu} cost={cost} />
+            <ExportPanel svg={svg} gltfUrl={gltfUrl} roomData={roomData} constraints={constraints} vastu={vastu} cost={cost} />
           )}
 
           {activeTab === 'about' && <MetricsDashboard />}

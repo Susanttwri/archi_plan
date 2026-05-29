@@ -2,6 +2,7 @@
 // Purpose: Vastu score ring + tips display
 
 import PropTypes from 'prop-types';
+import { SkeletonRows } from './Skeleton';
 
 function ScoreRing({ score }) {
   const pct = score ?? 0;
@@ -27,8 +28,17 @@ function ScoreRing({ score }) {
 
 ScoreRing.propTypes = { score: PropTypes.number };
 
-export default function VastuPanel({ report }) {
+export default function VastuPanel({ report, loading }) {
   if (!report) {
+    if (loading) {
+      return (
+        <div className="panel vastu-panel">
+          <h3>Vastu Analysis</h3>
+          <div className="skeleton-block" style={{ height: 120, width: 120, borderRadius: '50%', margin: '0 auto 1rem' }} />
+          <SkeletonRows rows={4} />
+        </div>
+      );
+    }
     return <div className="panel empty">Vastu analysis will appear after generation.</div>;
   }
 
@@ -67,4 +77,4 @@ export default function VastuPanel({ report }) {
   );
 }
 
-VastuPanel.propTypes = { report: PropTypes.object };
+VastuPanel.propTypes = { report: PropTypes.object, loading: PropTypes.bool };

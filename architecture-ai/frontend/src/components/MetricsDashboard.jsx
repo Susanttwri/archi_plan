@@ -21,6 +21,9 @@ export default function MetricsDashboard() {
     <div className="metrics-dashboard">
       <section className="panel">
         <h2>Research Metrics</h2>
+        <p className="metrics-disclaimer">
+          ⚠️ Pilot estimates from a small internal evaluation — indicative only, not peer-reviewed benchmarks.
+        </p>
         <table className="metrics-table">
           <thead>
             <tr><th>Metric</th><th>Description</th><th>Value</th></tr>
@@ -47,8 +50,8 @@ export default function MetricsDashboard() {
       <section className="panel about-info">
         <h2>About ArchVastu AI</h2>
         <p>
-          <strong>ArchVastu AI</strong> is a B.Tech final year research project (BIS685) at
-          Atria Institute of Technology, Department of Information Science &amp; Engineering, Bengaluru.
+          <strong>ArchVastu AI</strong> is a research project that converts natural language
+          and voice input into Vastu-compliant architectural designs.
         </p>
         <p>
           It converts natural language and voice input into Vastu-compliant, cost-estimated,

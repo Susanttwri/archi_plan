@@ -15,6 +15,8 @@ Layout algorithm:
 from __future__ import annotations
 
 import math
+import random
+from itertools import groupby
 from typing import Dict, List, Tuple
 
 from models.schemas import ExtractedConstraints, RoomData
@@ -61,23 +63,23 @@ def _build_room_list(c: ExtractedConstraints) -> List[Dict]:
 
     # Core rooms
     add("entrance", "Entrance",    "entrance",    0.05, c.orientation or "south")
-    add("living",   "Living Room", "living_room", 0.18, "north")
+    add("living",   "Living Room", "living_room", 0.16, "north")
 
-    # Bedrooms
+    # Bedrooms — sized to read as proper rooms (master is the largest).
     for i in range(c.bedrooms):
         if i == 0:
-            add("bed0", "Master Bedroom", "master_bedroom", 0.14, "southwest")
+            add("bed0", "Master Bedroom", "master_bedroom", 0.18, "southwest")
         else:
-            add(f"bed{i}", f"Bedroom {i + 1}", "bedroom", 0.11,
+            add(f"bed{i}", f"Bedroom {i + 1}", "bedroom", 0.15,
                 "west" if i % 2 == 1 else "northwest")
 
-    # Bathrooms (attached near bedrooms)
+    # Bathrooms (attached near bedrooms) — kept compact.
     for i in range(c.bathrooms):
-        add(f"bath{i}", f"Bath {i + 1}", "bathroom", 0.055, "northwest")
+        add(f"bath{i}", f"Bath {i + 1}", "bathroom", 0.05, "northwest")
 
     # Kitchen
     if c.kitchen:
-        add("kitchen", "Kitchen", "kitchen", 0.10, "southeast")
+        add("kitchen", "Kitchen", "kitchen", 0.11, "southeast")
 
     # Optional rooms
     if c.dining_room:
@@ -101,9 +103,11 @@ def _build_room_list(c: ExtractedConstraints) -> List[Dict]:
 
 
 # ── Pack rooms into a grid of rows ───────────────────────────────
-def _pack_rooms(rooms: List[Dict], total_area: float) -> List[Dict]:
+def _pack_rooms(rooms: List[Dict], total_area: float, variation: int = 0) -> List[Dict]:
     """
     Pack rooms into a 2-column grid layout respecting Vastu zones.
+    `variation` (>0) reshuffles rooms within the same Vastu zone to produce
+    an alternative-but-still-valid layout.
     Returns rooms with x, y, w, h in SVG pixels.
     """
     n = len(rooms)
@@ -129,6 +133,16 @@ def _pack_rooms(rooms: List[Dict], total_area: float) -> List[Dict]:
 
     sorted_rooms = sorted(rooms, key=zone_key)
 
+    # Variation: shuffle rooms that share the same Vastu zone (keeps zones valid).
+    if variation:
+        rng = random.Random(variation)
+        reshuffled: List[Dict] = []
+        for _, grp in groupby(sorted_rooms, key=zone_key):
+            g = list(grp)
+            rng.shuffle(g)
+            reshuffled.extend(g)
+        sorted_rooms = reshuffled
+
     # Build rows: pair rooms into 2-column rows
     rows: List[List[Dict]] = []
     i = 0
@@ -149,15 +163,19 @@ def _pack_rooms(rooms: List[Dict], total_area: float) -> List[Dict]:
 
     for ri, row in enumerate(rows):
         row_h = (row_weights[ri] / total_row_w) * avail_h
-        row_h = max(row_h, 60.0)  # minimum row height
+        row_h = max(row_h, 95.0)  # minimum row height so rooms aren't squat
 
         # Divide row width between the 1 or 2 rooms
         row_total_w = sum(r["weight"] for r in row)
         cx = float(INNER_X)
 
         for room in row:
-            col_w = (room["weight"] / row_total_w) * avail_w
-            col_w = max(col_w, 80.0)
+            frac = room["weight"] / row_total_w
+            # In a 2-room row, keep both rooms reasonably wide (no thin slivers).
+            if len(row) == 2:
+                frac = min(max(frac, 0.40), 0.60)
+            col_w = frac * avail_w
+            col_w = max(col_w, 120.0)
 
             placed.append({
                 **room,
@@ -238,6 +256,7 @@ def _scale_bar(area_sqft: float) -> str:
 def generate_svg_floorplan(
     constraints: ExtractedConstraints,
     vastu_mode: bool = True,
+    variation: int = 0,
 ) -> Tuple[str, List[RoomData]]:
     """
     Generate complete SVG floor plan + room metadata.
@@ -251,7 +270,7 @@ def generate_svg_floorplan(
     """
     total = _default_area(constraints)
     room_list = _build_room_list(constraints)
-    placed    = _pack_rooms(room_list, total)
+    placed    = _pack_rooms(room_list, total, variation=variation)
 
     parts: List[str] = []
 
